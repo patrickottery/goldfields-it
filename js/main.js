@@ -37,3 +37,13 @@ if (filterBtns.length) {
     });
   });
 }
+
+// Client logos: phones have no hover, so a tap shows the name (and pauses the scroll) until the next tap
+const clientLogos = document.querySelectorAll('.client-logo');
+if (clientLogos.length) {
+  document.addEventListener('click', e => {
+    const hit = e.target.closest('.client-logo');
+    clientLogos.forEach(el => { if (el !== hit) el.classList.remove('is-active'); });
+    if (hit) hit.classList.toggle('is-active');
+  });
+}
