@@ -34,7 +34,7 @@ CLIENTS = [
 COLOUR_ONLY = {}
 
 # Which bands to render: "mono" (cream silhouettes) and/or "colour" (logos in their own colours).
-BANDS = ["mono", "colour"]
+BANDS = ["colour"]
 
 HEADING = "Some of our valued customers"
 
