@@ -278,13 +278,13 @@ h1 span { color: var(--accent); }
   align-items: center;
   width: max-content;
   list-style: none;
-  animation: marquee 60s linear infinite;
+  animation: marquee 100s linear infinite;
 }
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .client { padding: 0 40px; }
-.client a { position: relative; display: block; outline-offset: 8px; border-radius: 4px; }
+.client-logo { position: relative; display: block; outline-offset: 8px; border-radius: 4px; }
 .client img {
   display: block;
   height: var(--h, 48px);
@@ -292,9 +292,9 @@ h1 span { color: var(--accent); }
   opacity: 0.45;
   transition: opacity 0.25s;
 }
-.client a:hover img,
-.client a:focus-visible img { opacity: 1; }
-.client a::after {
+.client-logo:hover img,
+.client-logo:focus-visible img { opacity: 1; }
+.client-logo::after {
   content: attr(data-name);
   position: absolute;
   left: 50%;
@@ -312,8 +312,8 @@ h1 span { color: var(--accent); }
   pointer-events: none;
   transition: opacity 0.2s, transform 0.2s;
 }
-.client a:hover::after,
-.client a:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.client-logo:hover::after,
+.client-logo:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee { -webkit-mask-image: none; mask-image: none; }
