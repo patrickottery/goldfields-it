@@ -263,8 +263,7 @@ h1 span { color: var(--accent); }
 /* ── Client logos (homepage) ── */
 .clients {
   padding: 56px 0 40px;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border);   /* the footer's own top border closes it */
 }
 .clients-head { text-align: center; margin-bottom: 0; }
 .marquee {
@@ -680,10 +679,10 @@ h1 span { color: var(--accent); }
   h1 { font-size: 2.4rem; }
   .category-grid { grid-template-columns: 1fr; }
   .about-aside { grid-template-columns: 1fr; }
-  .footer-row1 { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .footer-row1 { flex-wrap: wrap; gap: 16px; }
+  .footer-logo { flex-basis: 100%; }
   .footer-row1 .footer-links { position: static; transform: none; }
   .footer-links { flex-wrap: wrap; gap: 16px; }
-  .footer-social { margin-left: 0; }
   .client { padding: 0 28px; }
   .client img { height: calc(var(--h, 48px) * 0.8); }
   .services-grid { grid-template-columns: 1fr; }
