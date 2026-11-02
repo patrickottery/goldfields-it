@@ -29,6 +29,12 @@ CLIENTS = [
     ("Castlemaine Vintage Bazaar",         "vintage-bazaar.png", 44, True),
 ]
 
+# Colour band only: a different logo file + height for a client (name -> (file, height)).
+# Newstead Live uses its 2027 circle badge (dates removed); delete the entry to go back to the wordmark.
+COLOUR_ONLY = {
+    "Newstead Live Folk Festival": ("newstead-live-badge.png", 80),
+}
+
 # Which bands to render: "mono" (cream silhouettes) and/or "colour" (logos in their own colours).
 BANDS = ["mono", "colour"]
 
@@ -40,6 +46,8 @@ def items(band, hidden):
     for name, file, h, show in CLIENTS:
         if not show:
             continue
+        if band == "colour" and name in COLOUR_ONLY:
+            file, h = COLOUR_ONLY[name]
         src = f"images/clients/colour/{file}" if band == "colour" else f"images/clients/{file}"
         iw, ih = Image.open(ROOT / src).size
         w, style = round(iw * h / ih), f' style="--h: {h}px"'
