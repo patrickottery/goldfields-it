@@ -4,7 +4,7 @@
     python3 _tools/clients.py
 
 To hide a client, set show=False; to bring one back, set show=True and re-run.
-Logos live in images/clients/<file> (cream silhouette) and images/clients/colour/<file> (colour tile).
+Logos live in images/clients/<file> (cream silhouette) and images/clients/colour/<file> (colour, transparent).
 The markup between the clients:start / clients:end markers is overwritten each run.
 (_tools/ starts with an underscore, so GitHub Pages' Jekyll build does not publish it.)
 """
@@ -14,7 +14,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# name, logo file, silhouette display height (px; evens out wide vs squat logos), show
+# name, logo file, display height (px; evens out wide vs squat logos), show
 CLIENTS = [
     ("Irrigation Water Solutions",         "iws.png",            40, True),
     ("Newstead Live Folk Festival",        "newstead-live.png",  56, True),
@@ -29,7 +29,7 @@ CLIENTS = [
     ("Castlemaine Vintage Bazaar",         "vintage-bazaar.png", 44, True),
 ]
 
-# Which bands to render: "mono" (cream silhouettes) and/or "colour" (brand-colour tiles).
+# Which bands to render: "mono" (cream silhouettes) and/or "colour" (logos in their own colours).
 BANDS = ["mono", "colour"]
 
 HEADING = "Some of our valued customers"
@@ -40,12 +40,9 @@ def items(band, hidden):
     for name, file, h, show in CLIENTS:
         if not show:
             continue
-        if band == "colour":
-            src, w, h, style = f"images/clients/colour/{file}", 200, 100, ""
-        else:
-            src = f"images/clients/{file}"
-            iw, ih = Image.open(ROOT / src).size
-            w, style = round(iw * h / ih), f' style="--h: {h}px"'
+        src = f"images/clients/colour/{file}" if band == "colour" else f"images/clients/{file}"
+        iw, ih = Image.open(ROOT / src).size
+        w, style = round(iw * h / ih), f' style="--h: {h}px"'
         label = name.replace("&", "&amp;").replace("'", "&#39;")
         if hidden:
             # second copy, only there so the scroll loops seamlessly: invisible to screen readers
