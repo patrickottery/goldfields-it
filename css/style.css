@@ -267,7 +267,11 @@ h1 span { color: var(--accent); }
 }
 .clients-head { text-align: center; margin-bottom: 0; }
 .marquee {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
   padding: 48px 0 24px;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
@@ -277,12 +281,10 @@ h1 span { color: var(--accent); }
   align-items: center;
   width: max-content;
   list-style: none;
-  animation: marquee 75s linear infinite;
 }
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track,
-.marquee:has(.is-active) .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee::-webkit-scrollbar { display: none; }
+.marquee.is-dragging { cursor: grabbing; user-select: none; }
+.marquee img { -webkit-user-drag: none; }
 .client { padding: 0 40px; }
 .client-logo { position: relative; display: block; outline-offset: 8px; border-radius: 4px; cursor: default; -webkit-tap-highlight-color: transparent; }
 .client img {
@@ -322,7 +324,8 @@ h1 span { color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee { -webkit-mask-image: none; mask-image: none; }
-  .marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 48px; }
+  .marquee { cursor: auto; }
+  .marquee-track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 48px; }
   .client[aria-hidden="true"] { display: none; }
 }
 

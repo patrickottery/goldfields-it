@@ -24,7 +24,7 @@ CLIENTS = [
     ("PJ's Tyre & Auto",                   "pjs.png",            56, True),
     ("Long Paddock Cheese",                "long-paddock.png",   40, True),
     ("The Mill Castlemaine",               "the-mill.png",       64, True),
-    ("Newstead Community Centre",          "ncc.png",            52, True),
+    ("Newstead Community Centre",          "ncc.png",            80, True),
     ("Castlemaine Boutique Accommodation", "cba.png",            56, True),
     ("Castlemaine Vintage Bazaar",         "vintage-bazaar.png", 44, True),
 ]
