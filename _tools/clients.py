@@ -30,10 +30,8 @@ CLIENTS = [
 ]
 
 # Colour band only: a different logo file + height for a client (name -> (file, height)).
-# Newstead Live uses its 2027 circle badge (dates removed); delete the entry to go back to the wordmark.
-COLOUR_ONLY = {
-    "Newstead Live Folk Festival": ("newstead-live-badge.png", 80),
-}
+# e.g. "Newstead Live Folk Festival": ("newstead-live-badge.png", 80) for its 2027 circle badge (dates removed).
+COLOUR_ONLY = {}
 
 # Which bands to render: "mono" (cream silhouettes) and/or "colour" (logos in their own colours).
 BANDS = ["mono", "colour"]
