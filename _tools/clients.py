@@ -20,7 +20,7 @@ CLIENTS = [
     ("Newstead Live Folk Festival",        "newstead-live.png",  56, True),
     ("Andrew Pearce Landscaping",          "apl.png",            48, True),
     ("Lot 19",                             "lot-19.png",         52, True),
-    ("Regional Food Security Alliance",    "rfsa.png",           64, False),
+    ("Regional Food Security Alliance",    "rfsa.png",           64, True),
     ("PJ's Tyre & Auto",                   "pjs.png",            56, True),
     ("Long Paddock Cheese",                "long-paddock.png",   40, True),
     ("The Mill Castlemaine",               "the-mill.png",       64, True),
