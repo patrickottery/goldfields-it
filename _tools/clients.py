@@ -27,6 +27,7 @@ CLIENTS = [
     ("Newstead Community Centre",          "ncc.png",            80, True),
     ("Castlemaine Boutique Accommodation", "cba.png",            56, True),
     ("Castlemaine Vintage Bazaar",         "vintage-bazaar.png", 44, True),
+    ("Farmers Arms Hotel Daylesford",      "farmers-arms.png",   80, True),
 ]
 
 # Colour band only: a different logo file + height for a client (name -> (file, height)).
