@@ -28,8 +28,10 @@ if (filterBtns.length) {
   const blocks = document.querySelectorAll('.services-block');
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      filterBtns.forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', b === btn);
+      });
       const target = btn.dataset.filter;
       blocks.forEach(block => {
         block.style.display = (target === 'all' || block.id === target) ? '' : 'none';
