@@ -192,7 +192,7 @@ h1 span { color: var(--accent); }
 /* ── Category cards (homepage) ── */
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
 }
 .cat-card {
@@ -222,8 +222,9 @@ h1 span { color: var(--accent); }
   letter-spacing: -0.02em;
   margin-bottom: 12px;
 }
-.cat-card p { font-size: 0.95rem; color: var(--muted); line-height: 1.7; flex: 1; }
+.cat-card p { font-size: 0.95rem; color: var(--muted); line-height: 1.7; }
 .cat-list {
+  flex: 1;   /* keeps both links level at the bottom */
   list-style: none;
   margin-top: 20px;
   display: flex;
