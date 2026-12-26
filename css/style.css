@@ -5,7 +5,7 @@
   --bg-card:  #0F1219;
   --bg-raised:#141924;
   --text:     #EDEAE2;
-  --muted:    rgba(237, 234, 226, 0.48);
+  --muted:    rgba(237, 234, 226, 0.70);
   --accent:   #C8921F;
   --accent-h: #DBA033;
   --border:   rgba(237, 234, 226, 0.07);
@@ -137,7 +137,6 @@ body {
 
 /* ── Hero ── */
 .hero {
-  min-height: calc(100vh - var(--nav-h));
   display: flex;
   align-items: center;
   position: relative;
@@ -152,6 +151,7 @@ body {
     radial-gradient(ellipse 40% 40% at 15% 70%, rgba(200, 146, 31, 0.05) 0%, transparent 60%);
   pointer-events: none;
 }
+.hero .container { width: 100%; }   /* flex child: keeps the text in line with the logo */
 .hero-inner {
   position: relative;
   z-index: 1;
@@ -222,7 +222,7 @@ h1 span { color: var(--accent); }
   letter-spacing: -0.02em;
   margin-bottom: 12px;
 }
-.cat-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; flex: 1; }
+.cat-card p { font-size: 0.95rem; color: var(--muted); line-height: 1.7; flex: 1; }
 .cat-list {
   list-style: none;
   margin-top: 20px;
@@ -231,7 +231,7 @@ h1 span { color: var(--accent); }
   gap: 8px;
 }
 .cat-list li {
-  font-size: 0.825rem;
+  font-size: 0.9rem;
   color: var(--muted);
   padding-left: 14px;
   position: relative;
@@ -263,7 +263,7 @@ h1 span { color: var(--accent); }
 /* ── Client logos (homepage) ── */
 .clients {
   padding: 56px 0 40px;
-  border-top: 1px solid var(--border);   /* the footer's own top border closes it */
+  border-top: 1px solid var(--border);
 }
 .clients-head { text-align: center; margin-bottom: 0; }
 .marquee {
@@ -434,6 +434,8 @@ h1 span { color: var(--accent); }
 }
 .cta-banner p { color: var(--muted); margin-bottom: 40px; font-size: 1rem; }
 
+.cta-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
 /* ── Footer ── */
 .footer {
   border-top: 1px solid var(--border);
@@ -463,6 +465,8 @@ h1 span { color: var(--accent); }
   border-top: 1px solid var(--border);
 }
 .footer-copy { color: var(--muted); font-size: 0.775rem; }
+.footer-copy a { color: var(--text); text-decoration: none; }
+.footer-copy a:hover { color: var(--accent); }
 .footer-abn { color: var(--muted); font-size: 0.775rem; }
 .footer-logo {
   font-weight: 800;
@@ -592,8 +596,8 @@ h1 span { color: var(--accent); }
   margin-bottom: 18px;
 }
 .svc-icon svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
-.svc-card h3 { font-size: 0.95rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
-.svc-card p { font-size: 0.825rem; color: var(--muted); line-height: 1.65; }
+.svc-card h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
+.svc-card p { font-size: 0.925rem; color: var(--muted); line-height: 1.65; }
 
 /* ── Contact page ── */
 .contact-grid {
@@ -630,7 +634,7 @@ h1 span { color: var(--accent); }
   padding: 36px;
 }
 .contact-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; }
-.contact-card p { color: var(--muted); font-size: 0.875rem; line-height: 1.75; margin-bottom: 24px; }
+.contact-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.75; margin-bottom: 24px; }
 .map-wrap { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-top: 32px; }
 .map-wrap iframe { display: block; }
 
@@ -649,7 +653,6 @@ h1 span { color: var(--accent); }
   .nav-links { gap: 20px; }
   .nav-links a { font-size: 0.8rem; }
   .nav-cta { padding: 7px 14px; font-size: 0.8rem !important; }
-  .hero { min-height: auto; }
   .hero-inner { padding: 72px 0; }
   .section { padding: 72px 0; }
   .about-aside { grid-template-columns: 1fr 1fr; }
